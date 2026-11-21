@@ -213,3 +213,7 @@ El feed del directo no da la mejor vuelta en Sprint ni carrera (`lap_time` es el
 ## Horarios de las sesiones
 
 `sync-motogp` saca la hora de cada sesión aún no empezada del calendario de la web de MotoGP (`/events?seasonYear=`, campo `broadcasts`), que da la hora local del circuito. De `/results/sessions` se toman el id, el estado, las condiciones y, ya corrida, la hora real. Motivo: en noviembre de 2026 `/results/sessions` tenía Portugal una semana antes de su fecha.
+
+## Aviso del administrador (028_aviso_del_administrador)
+
+`public.admin_notify(p_token, p_title, p_body)`: solo administrador. Mete un aviso (título hasta 60, texto hasta 300) en `porra.push_queue` para todos los móviles con avisos activados, con clave `msg|fecha`, y llama a `porra.trigger_push()` para que salga al momento. Devuelve `{ ok, devices }`.

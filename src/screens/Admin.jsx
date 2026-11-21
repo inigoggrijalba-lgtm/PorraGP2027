@@ -647,6 +647,58 @@ function SecretEditor({ kind, onDone }) {
   );
 }
 
+// Aviso al móvil escrito a mano (cambio de horario, recordatorios…). Va a todos los que tienen los avisos activados.
+function Notify() {
+  const { busy, run } = useActions();
+  const [title, setTitle] = useState('');
+  const [body, setBody] = useState('');
+  const [sure, setSure] = useState(false);
+  const send = async () => {
+    const ok = await run(async () => {
+      const r = await adminRead('admin_notify', { p_title: title, p_body: body });
+      if (r && r.ok === false) throw Object.assign(new Error(r.error), { code: r.error });
+      return `Aviso enviado a ${r.devices} ${r.devices === 1 ? 'móvil' : 'móviles'}`;
+    });
+    if (ok) {
+      setTitle('');
+      setBody('');
+    }
+    setSure(false);
+  };
+  return (
+    <section className="sec">
+      <h2 className="h2" style={{ marginBottom: 12 }}>
+        Enviar aviso
+      </h2>
+      <div className="box" style={{ gap: 10 }}>
+        <div className="field">
+          <label htmlFor="nt-title">Título</label>
+          <input id="nt-title" type="text" value={title} maxLength={60} placeholder="Cambio de horario" onChange={(e) => setTitle(e.target.value)} />
+        </div>
+        <div className="field">
+          <label htmlFor="nt-body">Mensaje</label>
+          <textarea id="nt-body" rows={3} value={body} maxLength={300} placeholder="La Sprint se adelanta media hora: empieza a las 15:30." onChange={(e) => setBody(e.target.value)} />
+          <span className="hint">Llega a todos los móviles con los avisos activados. {body.length}/300</span>
+        </div>
+        {sure ? (
+          <div className="two" style={{ marginTop: 0 }}>
+            <button className="btn" disabled={busy} onClick={send}>
+              Sí, enviar a todos
+            </button>
+            <button className="btn quiet" onClick={() => setSure(false)}>
+              Cancelar
+            </button>
+          </div>
+        ) : (
+          <button className="btn" disabled={busy || !body.trim()} onClick={() => setSure(true)}>
+            Enviar aviso
+          </button>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Riders() {
   const { d } = useData();
   const { busy, run } = useActions();
@@ -815,6 +867,7 @@ function Panel() {
     <Actions.Provider value={{ busy, run }}>
       <GpNav event={event} canPrev={index > 0} canNext={index < events.length - 1} onMove={(step) => setIndex((i) => Math.min(events.length - 1, Math.max(0, i + step)))} />
       <Voting event={event} />
+      <Notify />
       <Votes event={event} />
       <Results event={event} />
       <Log event={event} stamp={stamp} />
