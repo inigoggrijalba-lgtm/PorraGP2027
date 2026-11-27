@@ -286,6 +286,16 @@ Deno.serve(async (req: Request) => {
         } catch (err) {
           errors.push(`calendario: ${String(err)}`);
         }
+        // La hora del calendario manda. La de resultados solo se usa si está a menos de 6 h (una sesión
+        // que salió con retraso); si está más lejos es una fecha provisional mal puesta (Valencia 2026
+        // salía una semana antes, incluso con la sesión ya corrida).
+        const pickDate = (cal: string | undefined, res: string | null | undefined) => {
+          if (!cal) return res ?? null;
+          if (!res) return cal;
+          // Se comparan las horas locales del circuito (sync_ingest también lee solo la hora local).
+          const ms = (v: string) => Date.parse(`${v.slice(0, 19)}Z`);
+          return Math.abs(ms(res) - ms(cal)) < 6 * 3600e3 ? res : cal;
+        };
         const codeOf = (s: Any) => `${s.type}${s.type === "FP" || s.type === "Q" ? s.number ?? "" : ""}`;
         const jobs = wantSessions.flatMap((e) => CATEGORIES.filter((c) => cats[c]).map((c) => ({ e, c })));
         const lists = await pool(jobs, 6, async ({ e, c }) => {
@@ -297,8 +307,7 @@ Deno.serve(async (req: Request) => {
               api_uuid: s.id,
               type: s.type,
               number: s.number ?? null,
-              // Mientras no ha empezado, la hora del calendario; después, la real de resultados (puede haber retraso).
-              date: (/^NOT/i.test(String(s.status ?? "")) ? sched.get(`${e.short_name}|${c}|${codeOf(s)}`) : null) ?? s.date ?? null,
+              date: pickDate(sched.get(`${e.short_name}|${c}|${codeOf(s)}`), s.date),
               status: s.status ?? null,
               condition: s.condition ?? null,
               files: fileUrls(s.session_files),
