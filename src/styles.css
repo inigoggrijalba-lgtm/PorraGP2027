@@ -804,6 +804,12 @@ svg { flex: none; display: block; }
 .lg.off .lg-plate .pl polygon { fill: transparent; stroke: var(--text3); stroke-dasharray: 3 3; }
 .lg-new { margin-top: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); }
 .lg-new:active { opacity: 0.8; }
+.lv-card { margin: 14px 20px 0; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--red); }
+.lv-card:active { opacity: 0.8; }
+.lv-card .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.lv-card .t > span { font-family: var(--cond); font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red); }
+.lv-card .t b { font-family: var(--cond); font-weight: 600; font-size: 20px; line-height: 1.1; }
+.lv-card .t small { font-size: 12.5px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lg-new .lg-plate { width: 50px; height: 40px; }
 .lg-new .lg-plate .ic { width: 24px; height: 24px; }
 .lg-new .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }

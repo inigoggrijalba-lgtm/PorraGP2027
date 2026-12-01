@@ -157,6 +157,56 @@ function LiveDot({ event, current }) {
   );
 }
 
+// Tarjeta del directo para cuando ya no hay GP que votar (test de pretemporada, por ejemplo): sale el día
+// que el feed de MotoGP tiene una sesión y lleva a la pantalla del directo.
+const titleCase = (s) => String(s || '').trim().toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+function LiveCard() {
+  const [live, setLive] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    let timer = null;
+    const tick = async () => {
+      if (document.visibilityState === 'visible') {
+        try {
+          const data = await loadLive();
+          if (alive) setLive(data);
+        } catch {
+          // sin directo: no se enseña la tarjeta
+        }
+      }
+      if (alive) timer = setTimeout(tick, 60000);
+    };
+    tick();
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+    };
+  }, []);
+  if (!live || !live.date) return null;
+  // El feed da la fecha como dd/mm/aaaa (en los test de noviembre ya pone el año siguiente): se mira día y mes.
+  const [dd, mm] = String(live.date).split('/');
+  const today = dayKey(now());
+  if (`${today.slice(8, 10)}/${today.slice(5, 7)}` !== `${dd}/${mm}`) return null;
+  const running = !['N', 'F', 'C'].includes(live.status);
+  const done = ['F', 'C'].includes(live.status);
+  const lead = running ? (live.riders || []).find((r) => r.pos === 1) : null;
+  const start = /^(\d{1,2}:\d{2})/.exec(live.start || '')?.[1];
+  return (
+    <a className="lv-card" href="#/directo" aria-label="Ver los tiempos en directo">
+      <span className={`lv-dot ${running ? '' : 'off'}`} aria-hidden="true" />
+      <span className="t">
+        <span>{running ? 'En directo' : done ? 'Terminada · ver tiempos' : start ? `Hoy en pista · ${start}` : 'Hoy en pista'}</span>
+        <b>{titleCase(live.event_name) || live.circuit}</b>
+        <small>
+          {live.category} · {live.session_name}
+          {lead ? ` · 1.º ${titleCase(lead.surname)}${lead.best && Number(lead.best) !== 0 ? ` ${lead.best}` : ''}` : ''}
+        </small>
+      </span>
+      <Icon name="next" size={16} stroke={2.4} />
+    </a>
+  );
+}
+
 // GP siguiente cuya votación todavía no se ha abierto: se abre el lunes después de la carrera anterior.
 function SoonState({ event }) {
   const t = useNow(30000);
@@ -468,6 +518,7 @@ export default function Home() {
       <>
         <Offline />
         {popup ? <ChampionPopup champ={champ} onClose={closePopup} /> : null}
+        <LiveCard />
         <ChampionCard champ={champ} />
         <MiniStandings />
       </>

@@ -217,3 +217,4 @@ El feed del directo no da la mejor vuelta en Sprint ni carrera (`lap_time` es el
 ## Aviso del administrador (028_aviso_del_administrador)
 
 `public.admin_notify(p_token, p_title, p_body)`: solo administrador. Mete un aviso (título hasta 60, texto hasta 300) en `porra.push_queue` para todos los móviles con avisos activados, con clave `msg|fecha`, y llama a `porra.trigger_push()` para que salga al momento. Devuelve `{ ok, devices }`.
+- `porra.live_shape` incluye también `event_name` (nombre del evento, útil en los test) y `start` (hora de inicio) para la tarjeta del directo de Inicio (029_directo_nombre_y_hora).
