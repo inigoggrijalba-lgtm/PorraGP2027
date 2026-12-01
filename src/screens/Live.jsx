@@ -147,6 +147,15 @@ function RaceRow({ r, i, leadLaps, fastest, bestMs }) {
   );
 }
 
+// Tiempos de referencia para una sesión concreta (de momento, solo el test de Valencia de diciembre de 2026).
+// Sacados de los récords de la clasificación oficial de la carrera de MotoGP de Valencia 2026.
+const REFS = {
+  VC1: [
+    { k: 'Récord del circuito', time: "1'27.844", who: 'Bezzecchi · pole 2026' },
+    { k: 'Vuelta rápida carrera 2026', time: "1'29.458", who: 'R. Fernández' },
+  ],
+};
+
 export default function Live() {
   const [state, setState] = useState({ status: 'loading', data: null, at: 0 });
   const bests = useRef(null);
@@ -277,6 +286,17 @@ export default function Live() {
               <h1 className="h1" style={{ fontSize: 24 }}>
                 {fullName(live.session) || live.session_name}
               </h1>
+              {REFS[live.event] ? (
+                <div className="lv-refs">
+                  {REFS[live.event].map((r) => (
+                    <div key={r.k}>
+                      <small>{r.k}</small>
+                      <b>{r.time}</b>
+                      <span>{r.who}</span>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
             </div>
             <LiveStatus live={live} race={race} changed={changed.current} at={state.at} leadLaps={leadLaps} />
             <div style={{ padding: '0 20px' }} ref={listRef}>
