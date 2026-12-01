@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { fullName, isRace } from '../results.js';
 import { loadLive } from '../store.js';
-import { Offline, TopBar } from '../ui.jsx';
+import { Icon, Offline, ShareSheet, TopBar } from '../ui.jsx';
+import { liveImage } from '../share.js';
 
 // Estados de MotoGP vistos en su feed: N sin empezar, S en marcha ("started", con la sesión corriendo),
 // C cerrada al acabar. I, R y F por si aparecen: en pista, bandera roja y terminada.
@@ -158,6 +159,7 @@ const REFS = {
 
 export default function Live() {
   const [state, setState] = useState({ status: 'loading', data: null, at: 0 });
+  const [sharing, setSharing] = useState(false);
   const bests = useRef(null);
   if (!bests.current) bests.current = loadBest();
   // Cuándo cambió por última vez lo que manda MotoGP (su web pública se refresca más o menos una vez por minuto).
@@ -297,7 +299,21 @@ export default function Live() {
                   ))}
                 </div>
               ) : null}
+              {rows.some((r) => r.pos > 0) ? (
+                <button className="btn faint lit lv-share" onClick={() => setSharing(true)}>
+                  <Icon name="share" size={16} stroke={2.2} />
+                  <span>{['F', 'C'].includes(live.status) ? 'Enviar resultados al grupo' : 'Compartir tiempos'}</span>
+                </button>
+              ) : null}
             </div>
+            {sharing ? (
+              <ShareSheet
+                title={`${live.event_name || live.category} · ${live.session_name}`}
+                name={`directo-${live.event || 'motogp'}-${live.session || ''}.png`}
+                make={() => liveImage({ live, refs: REFS[live.event] || [], finished: ['F', 'C'].includes(live.status) })}
+                onClose={() => setSharing(false)}
+              />
+            ) : null}
             <LiveStatus live={live} race={race} changed={changed.current} at={state.at} leadLaps={leadLaps} />
             <div style={{ padding: '0 20px' }} ref={listRef}>
               {rows.map((r, i) => {

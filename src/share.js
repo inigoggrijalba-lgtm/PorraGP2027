@@ -183,6 +183,61 @@ export async function resultImage({ event, session, rows, d, old = false }) {
   return canvas;
 }
 
+// Tiempos del directo (por ejemplo, el final de un test), con las referencias de la sesión si las hay.
+const capName = (v) => String(v || '').toLowerCase().replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
+export async function liveImage({ live, refs = [], finished = false }) {
+  await fonts();
+  const rows = live.riders.filter((r) => r.pos > 0);
+  const rowH = 64;
+  const refH = refs.length ? 132 : 0;
+  const top = 302 + refH;
+  const { canvas, ctx } = canvasOf(top + rows.length * rowH + 82);
+  const bottom = header(ctx, {
+    label: `${live.category} · ${live.session_name}`,
+    title: capName(live.event_name) || live.circuit,
+    titleSize: 96,
+    sub: finished ? 'Tiempos finales' : `En directo · ${hm(Date.now())}`,
+    rightTop: live.circuit,
+    rightSub: longDate(Date.now()),
+  });
+  kerb(ctx, bottom + 24);
+  let y = bottom + 24 + 14 + 24;
+  if (refs.length) {
+    const gap = 20;
+    const bw = (W - 2 * PAD - gap * (refs.length - 1)) / refs.length;
+    refs.forEach((r, i) => {
+      const x = PAD + i * (bw + gap);
+      ctx.fillStyle = '#141416';
+      ctx.fillRect(x, y, bw, 104);
+      ctx.strokeStyle = C.line;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x + 1, y + 1, bw - 2, 102);
+      text(ctx, upper(r.k), x + 18, y + 30, { font: F(600, 20, COND), color: C.text2, spacing: 2, maxWidth: bw - 36 });
+      text(ctx, r.time, x + 18, y + 68, { font: F(700, 34, DISPLAY), maxWidth: bw - 36 });
+      text(ctx, r.who, x + 18, y + 94, { font: F(400, 20, BODY), color: C.text2, maxWidth: bw - 36 });
+    });
+    y += refH - 8;
+  }
+  const nameX = PAD + 186;
+  rows.forEach((r) => {
+    const mid = y + 31;
+    const first = r.pos === 1;
+    text(ctx, String(r.pos), PAD + 58, mid + 11, { font: F(800, 30, DISPLAY), color: first ? C.redText : C.text, align: 'right' });
+    if (r.number) plate(ctx, PAD + 80, mid - 19, 84, 38, 10, `#${r.color || '2B2B2F'}`, `#${r.ink || 'F5F4F2'}`, r.number, 24);
+    const name = `${r.name ? `${r.name.charAt(0)}. ` : ''}${capName(r.surname)}`;
+    text(ctx, name, nameX, mid + 13, { font: F(600, 38, COND), maxWidth: 626 - nameX });
+    text(ctx, r.bike || '', 642, mid + 9, { font: F(400, 26, BODY), color: C.text2, maxWidth: 150 });
+    const best = r.best && Number(r.best) !== 0 ? String(r.best) : '–';
+    const gapTxt = r.pos > 1 && r.gap_first && Number(r.gap_first) !== 0 ? `+${r.gap_first}` : '';
+    text(ctx, best, W - PAD, gapTxt ? mid - 1 : mid + 10, { font: F(700, 29, DISPLAY), align: 'right', maxWidth: 222 });
+    if (gapTxt) text(ctx, gapTxt, W - PAD, mid + 24, { font: F(500, 20, DISPLAY), color: C.text2, align: 'right', maxWidth: 222 });
+    hline(ctx, y + rowH - 2);
+    y += rowH;
+  });
+  footer(ctx, canvas.height, 'Mejor vuelta · debajo, diferencia con el 1.º');
+  return canvas;
+}
+
 // Parrilla en filas de tres, escalonada como en la pista.
 export async function gridImage({ event, category, rows, d, when }) {
   await fonts();
