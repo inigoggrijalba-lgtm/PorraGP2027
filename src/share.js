@@ -225,8 +225,9 @@ export async function liveImage({ live, refs = [], finished = false }) {
     text(ctx, String(r.pos), PAD + 58, mid + 11, { font: F(800, 30, DISPLAY), color: first ? C.redText : C.text, align: 'right' });
     if (r.number) plate(ctx, PAD + 80, mid - 19, 84, 38, 10, `#${r.color || '2B2B2F'}`, `#${r.ink || 'F5F4F2'}`, r.number, 24);
     const name = `${r.name ? `${r.name.charAt(0)}. ` : ''}${capName(r.surname)}`;
-    text(ctx, name, nameX, mid + 13, { font: F(600, 38, COND), maxWidth: 626 - nameX });
-    text(ctx, r.bike || '', 642, mid + 9, { font: F(400, 26, BODY), color: C.text2, maxWidth: 150 });
+    text(ctx, name, nameX, mid + 13, { font: F(600, 38, COND), maxWidth: 596 - nameX });
+    text(ctx, r.bike || '', 610, mid - 1, { font: F(400, 24, BODY), color: C.text2, maxWidth: 170 });
+    if (r.lap) text(ctx, `${r.lap} ${r.lap === 1 ? 'vuelta' : 'vueltas'}`, 610, mid + 24, { font: F(500, 20, BODY), color: C.text2, maxWidth: 170 });
     const best = r.best && Number(r.best) !== 0 ? String(r.best) : '–';
     const gapTxt = r.pos > 1 && r.gap_first && Number(r.gap_first) !== 0 ? `+${r.gap_first}` : '';
     text(ctx, best, W - PAD, gapTxt ? mid - 1 : mid + 10, { font: F(700, 29, DISPLAY), align: 'right', maxWidth: 222 });
@@ -234,7 +235,7 @@ export async function liveImage({ live, refs = [], finished = false }) {
     hline(ctx, y + rowH - 2);
     y += rowH;
   });
-  footer(ctx, canvas.height, 'Mejor vuelta · debajo, diferencia con el 1.º');
+  footer(ctx, canvas.height, 'Mejor vuelta · debajo, diferencia con el 1.º · vueltas dadas');
   return canvas;
 }
 
