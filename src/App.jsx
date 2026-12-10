@@ -12,6 +12,7 @@ import News from './screens/News.jsx';
 import Notices from './screens/Notices.jsx';
 import { RiderDetail, RidersList, Standings } from './screens/Riders.jsx';
 import Porra from './screens/Porra.jsx';
+import { Season, Seasons } from './screens/Seasons.jsx';
 import Vote from './screens/Vote.jsx';
 import { init, now, refresh, useStore } from './store.js';
 import { BottomNav, cameFrom, PlayerSheet, SheetContext, TopBar, useRoute } from './ui.jsx';
@@ -59,7 +60,7 @@ function Ready() {
     screen = <FullSchedule eventId={b} />;
   } else if (a === 'mas') {
     tab = 'mas';
-    screen = b === 'jugadores' ? <Players /> : b === 'reglas' ? <Rules /> : b === 'instalar' ? <Install /> : b === 'admin' ? <Admin /> : b === 'avisos' ? <Notices /> : b === 'historico' ? <History key={route.slice(2).join('/')} /> : b === 'noticias' ? (c ? <Article key={c} id={c} /> : <News />) : <More />;
+    screen = b === 'jugadores' ? <Players /> : b === 'reglas' ? <Rules /> : b === 'instalar' ? <Install /> : b === 'admin' ? <Admin /> : b === 'avisos' ? <Notices /> : b === 'historico' ? <History key={route.slice(2).join('/')} /> : b === 'temporadas' ? (c ? <Season key={c} year={c} /> : <Seasons />) : b === 'noticias' ? (c ? <Article key={c} id={c} /> : <News />) : <More />;
   } else {
     screen = (
       <>

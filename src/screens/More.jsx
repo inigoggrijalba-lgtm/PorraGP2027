@@ -1,11 +1,12 @@
-// Pestaña Más: jugadores de este móvil, histórico, noticias, avisos, reglas e instalación.
+// Pestaña Más: jugadores de este móvil, temporadas anteriores de la porra, histórico de MotoGP, noticias, avisos, reglas e instalación.
 import { useEffect, useState } from 'react';
 import { messageFor } from '../api.js';
 import { setActive, setPlayers } from '../store.js';
 import { Avatar, Icon, Offline, TopBar, useData } from '../ui.jsx';
 
 const ITEMS = [
-  ['history', 'Histórico', 'Resultados de todas las temporadas desde 1949', 'mas/historico'],
+  ['trophy', 'Temporadas anteriores Porra', 'Campeones y clasificaciones de otros años', 'mas/temporadas'],
+  ['history', 'Histórico MotoGP', 'Resultados de todas las temporadas desde 1949', 'mas/historico'],
   ['news', 'Noticias', 'Medios especializados en MotoGP', 'mas/noticias'],
   ['bell', 'Avisos', 'Recordatorios de voto y resultados', 'mas/avisos'],
   ['rules', 'Reglas de la porra', 'Cómo se vota y cómo se puntúa', 'mas/reglas'],

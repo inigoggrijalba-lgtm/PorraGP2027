@@ -8,6 +8,13 @@ let lastIndex = null;
 
 export function indexOf(boot) {
   if (boot === lastBoot) return lastIndex;
+  lastIndex = buildIndex(boot);
+  lastBoot = boot;
+  return lastIndex;
+}
+
+// Igual, sin guardar nada (para ver una temporada pasada sin tocar la de la temporada en curso).
+export function buildIndex(boot) {
   const players = new Map(boot.players.map((p) => [p.id, p]));
   const riders = new Map(boot.riders.map((r) => [r.id, r]));
   const byApi = new Map(boot.riders.filter((r) => r.api_uuid).map((r) => [r.api_uuid, r])); // por identificador de MotoGP
@@ -19,7 +26,7 @@ export function indexOf(boot) {
   const finished = boot.events.filter((e) => e.status === 'finished');
   const cancelled = new Set(boot.events.filter((e) => e.status === 'cancelled').map((e) => e.id));
 
-  lastIndex = {
+  return {
     players,
     riders,
     byApi,
@@ -38,8 +45,6 @@ export function indexOf(boot) {
       return this.votable.filter((r) => this.usesOf(playerId, r.id, exceptEventId) >= MAX_USES).length;
     },
   };
-  lastBoot = boot;
-  return lastIndex;
 }
 
 // Sesiones del GP que caen dentro de sus fechas (MotoGP publica a veces horarios de relleno).

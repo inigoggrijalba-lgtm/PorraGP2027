@@ -69,6 +69,12 @@ const PATHS = {
       <path d="M5 4h13l-2.5 4.5L18 13H5" />
     </>
   ),
+  trophy: (
+    <>
+      <path d="M7 4h10v5a5 5 0 0 1-10 0z" />
+      <path d="M7 6H4c0 3 1.5 4.5 3.3 4.8M17 6h3c0 3-1.5 4.5-3.3 4.8M12 14v4M8 21h8M9.5 21l.5-3h4l.5 3" />
+    </>
+  ),
   podium: (
     <>
       <path d="M4 20V11h4v9" />

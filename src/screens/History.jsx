@@ -151,7 +151,7 @@ export default function History() {
 
   return (
     <>
-      <TopBar title="Histórico" back="mas" who={false} />
+      <TopBar title="Histórico MotoGP" back="mas" who={false} />
       <main className="main has-nav">
         <Offline />
         <Step n="1" title="Temporada" hint={seasons.length ? `Desde ${seasons[seasons.length - 1].year}` : null}>
