@@ -232,3 +232,13 @@ El feed del directo no da la mejor vuelta en Sprint ni carrera (`lap_time` es el
 `porra.legends`: 40 pilotos (las 23 leyendas que lista MotoGP en `/riders?legends=true`, sin Mike Trimby, más Rossi, Lorenzo, Stoner, Pedrosa, Doohan, Rainey, Schwantz, Lawson, Spencer, Kenny Roberts, Sheene, Agostini, Read, Hailwood, Surtees, Duke y Marc Márquez). Se descargaron una vez de `/riders/{uuid}` (ficha, foto, biografía en castellano) y `/riders/{legacy_id}/stats` (palmarés, en el mismo formato compacto que `gp_riders.stats`). Los datos no cambian; para añadir uno, insertar su `legacy_id` y `api_uuid` y repetir la descarga. `public.get_legends(p_token, p_id)` da la lista o la ficha. La app lo enseña en Más › Histórico MotoGP › Leyendas.
 
 MotoGP retiró `/results/standings` (410) en diciembre de 2026: `sync-motogp` usa ahora `/motogp/v2/results/world-standings?type=rider&season=…&category=…` (la clasificación viene en `classification.rider`).
+
+## Histórico de la porra (034_historico_porra_2016_2024, 035_historico_porra_2025)
+
+- Temporadas 2016–2025 cargadas desde las hojas de Google de la porra (2016–2024 en "Porra Moto GP 2024", una pestaña por año; 2025 en "PorraGP-FULL-2025").
+- `porra.import_sheets(season, gid, file, csv, parsed)` guarda lo leído de cada hoja. La función `import-porra` convierte el CSV de una pestaña en `{events, players[{name, points[], votes[]}]}`.
+- Por cada temporada: GP en `porra.events` (los que no tienen puntos ni votos quedan `cancelled`), pilotos votados en `porra.riders` (`votable = false`, colores neutros), puntos en `porra.scores` con `source = 'hoja'` y voto en `porra.votes`.
+- Jugadores que ya no juegan se crean con `active = false`. Annita = Anita; "Ana" en 2016 = Anines.
+- No hay puntos de pilotos (`rider_points`) de esas temporadas, así que no hay carreras ni Sprints ganados: la pantalla de temporada oculta esa línea.
+- "Espargaró" sin inicial: Pol hasta 2021, Aleix desde 2022. La pestaña "IRTA 2020" no se ha cargado.
+- Campeones: 2016 Iñigo, 2017 Alberto, 2018 Asier, 2019 Txarly, 2020 Asier, 2021 Alberto, 2022 Anines, 2023 Ferdi, 2024 Jorge, 2025 Joana (475).

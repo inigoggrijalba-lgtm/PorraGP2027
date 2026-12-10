@@ -77,6 +77,8 @@ export function Season({ year }) {
   const data = state.data;
   const d = useMemo(() => (data ? buildIndex(data) : null), [data]);
   const standings = data ? data.standings : [];
+  // Las temporadas sacadas de la hoja antigua no tienen victorias de pilotos: no se enseña la línea.
+  const hasWins = standings.some((s) => s.race_wins > 0 || s.sprint_wins > 0);
   const champ = d ? championOf(d, standings, data.season) : null;
   const finished = d ? data.events.filter((e) => e.status === 'finished') : [];
   return (
@@ -102,9 +104,11 @@ export function Season({ year }) {
                       <span>
                         {s.name} {s.player_id === active ? <span className="tag you">Tú</span> : null}
                       </span>
-                      <small>
-                        {s.race_wins} {s.race_wins === 1 ? 'carrera ganada' : 'carreras ganadas'} · {s.sprint_wins} {s.sprint_wins === 1 ? 'Sprint' : 'Sprints'}
-                      </small>
+                      {hasWins ? (
+                        <small>
+                          {s.race_wins} {s.race_wins === 1 ? 'carrera ganada' : 'carreras ganadas'} · {s.sprint_wins} {s.sprint_wins === 1 ? 'Sprint' : 'Sprints'}
+                        </small>
+                      ) : null}
                     </div>
                     <div className="pts">{s.total}</div>
                   </div>
