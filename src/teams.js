@@ -1,16 +1,17 @@
 // Nombre corto y orden de los equipos. El nombre largo llega de MotoGP con el patrocinador.
+// Colores de 2027: los del cronometraje oficial de MotoGP (test de Valencia, diciembre de 2026).
 const TEAMS = [
-  [/ducati lenovo/i, 'Ducati Lenovo', '#D40000', '#FFFFFF'],
-  [/aprilia racing/i, 'Aprilia', '#00A651', '#0A0A0B'],
-  [/gresini/i, 'Gresini', '#75C9D9', '#0A0A0B'],
-  [/ktm factory/i, 'KTM', '#FF6600', '#0A0A0B'],
-  [/vr46/i, 'VR46', '#FDEE00', '#0A0A0B'],
-  [/trackhouse/i, 'Trackhouse', '#0B3FA8', '#FFFFFF'],
-  [/tech ?3/i, 'KTM Tech3', '#FF6600', '#0A0A0B'],
-  [/pramac/i, 'Pramac Yamaha', '#8A2BE2', '#FFFFFF'],
-  [/yamaha/i, 'Yamaha', '#0033A0', '#FFFFFF'],
-  [/hrc/i, 'Honda HRC', '#F58025', '#0A0A0B'],
-  [/lcr/i, 'LCR Honda', '#FFFFFF', '#0A0A0B'],
+  [/ducati lenovo/i, 'Ducati Lenovo', '#AD0000', '#FFFFFF'],
+  [/aprilia racing/i, 'Aprilia', '#5F259F', '#FFFFFF'],
+  [/gresini/i, 'Gresini', '#9BAEE4', '#0A0A0B'],
+  [/ktm factory/i, 'KTM', '#FF7E27', '#FFFFFF'],
+  [/vr46/i, 'VR46', '#E1FF00', '#0A0A0B'],
+  [/trackhouse/i, 'Trackhouse', '#0086D6', '#FFFFFF'],
+  [/tech ?3/i, 'KTM Tech3', '#FF6600', '#FFFFFF'],
+  [/pramac/i, 'Pramac Yamaha', '#0046D3', '#FFFFFF'],
+  [/yamaha/i, 'Yamaha', '#0A2D82', '#FFFFFF'],
+  [/hrc/i, 'Honda HRC', '#E50000', '#FFFFFF'],
+  [/lcr/i, 'LCR Honda', '#FAFAFA', '#0A0A0B'],
 ];
 
 // Color de la placa del dorsal según el nombre del equipo; gris si no es un equipo de MotoGP.

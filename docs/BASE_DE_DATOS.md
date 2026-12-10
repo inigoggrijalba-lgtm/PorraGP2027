@@ -218,3 +218,7 @@ El feed del directo no da la mejor vuelta en Sprint ni carrera (`lap_time` es el
 
 `public.admin_notify(p_token, p_title, p_body)`: solo administrador. Mete un aviso (título hasta 60, texto hasta 300) en `porra.push_queue` para todos los móviles con avisos activados, con clave `msg|fecha`, y llama a `porra.trigger_push()` para que salga al momento. Devuelve `{ ok, devices }`.
 - `porra.live_shape` incluye también `event_name` (nombre del evento, útil en los test) y `start` (hora de inicio) para la tarjeta del directo de Inicio (029_directo_nombre_y_hora).
+
+## Temporada 2027 (030_temporada_2027)
+
+`config.season` pasa a 2027 (`season_api_uuid` 961b11ab…). Se cargan los 22 GP del calendario de la web de MotoGP (sin `api_uuid` todavía: el endpoint de resultados aún no tiene los GP de 2027; `sync-motogp` los enlaza por siglas cuando aparezcan) y los 22 pilotos con los colores del cronometraje oficial. Marc Márquez se añade a mano: no figura en `/teams` de 2027 pero rodó con Ducati Lenovo en el test de Valencia. Australia se corre en Adelaida (coordenadas del tiempo cambiadas). Todo lo de 2026 sigue en la base de datos.
