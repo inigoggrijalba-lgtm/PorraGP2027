@@ -113,8 +113,9 @@ async function syncRiders(secret: string): Promise<Any> {
       const resultsCat = plan.categories?.[category];
       if (plan.season_uuid && resultsCat) {
         try {
-          const st = await api(`/results/standings?seasonUuid=${plan.season_uuid}&categoryUuid=${resultsCat}`);
-          for (const c of st.classification ?? []) {
+          // La v1 (/results/standings) la retiró MotoGP en diciembre de 2026 (410): ahora es la v2.
+          const st = await api(`/../v2/results/world-standings?type=rider&season=${plan.season_uuid}&category=${resultsCat}`);
+          for (const c of st.classification?.rider ?? st.classification ?? []) {
             standings.push({
               rider_uuid: c.rider?.riders_api_uuid ?? c.rider?.riders_id ?? null,
               position: c.position ?? null,

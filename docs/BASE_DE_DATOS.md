@@ -226,3 +226,9 @@ El feed del directo no da la mejor vuelta en Sprint ni carrera (`lap_time` es el
 ## Temporadas anteriores (031_temporadas_anteriores)
 
 `public.past_seasons(p_token, p_season default null)`: sin temporada, la lista de temporadas pasadas con algún GP terminado y su clasificación; con temporada (anterior a la activa), jugadores, pilotos, GP, votos, puntos y clasificación final de esa porra. `porra.season_standings(season)` calcula la clasificación de cualquier temporada (incluye a quien jugó aunque hoy esté inactivo). La app lo enseña en Más › Temporadas anteriores Porra.
+
+## Leyendas (032_leyendas, 033_leyendas_lectura)
+
+`porra.legends`: 40 pilotos (las 23 leyendas que lista MotoGP en `/riders?legends=true`, sin Mike Trimby, más Rossi, Lorenzo, Stoner, Pedrosa, Doohan, Rainey, Schwantz, Lawson, Spencer, Kenny Roberts, Sheene, Agostini, Read, Hailwood, Surtees, Duke y Marc Márquez). Se descargaron una vez de `/riders/{uuid}` (ficha, foto, biografía en castellano) y `/riders/{legacy_id}/stats` (palmarés, en el mismo formato compacto que `gp_riders.stats`). Los datos no cambian; para añadir uno, insertar su `legacy_id` y `api_uuid` y repetir la descarga. `public.get_legends(p_token, p_id)` da la lista o la ficha. La app lo enseña en Más › Histórico MotoGP › Leyendas.
+
+MotoGP retiró `/results/standings` (410) en diciembre de 2026: `sync-motogp` usa ahora `/motogp/v2/results/world-standings?type=rider&season=…&category=…` (la clasificación viene en `classification.rider`).

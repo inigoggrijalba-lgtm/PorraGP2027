@@ -8,7 +8,7 @@ import { Tabs } from './MotoGP.jsx';
 
 const CLASSES = ['MotoGP', 'Moto2', 'Moto3'];
 const regions = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames(['es'], { type: 'region' }) : null;
-function country(iso) {
+export function country(iso) {
   try {
     return (iso && regions && regions.of(iso)) || '';
   } catch {
@@ -263,7 +263,7 @@ export function RidersList() {
   );
 }
 
-function Tile({ label, value }) {
+export function Tile({ label, value }) {
   const cats = (value && value.cats) || [];
   return (
     <div className="ktile">
@@ -276,9 +276,9 @@ function Tile({ label, value }) {
   );
 }
 
-const moment = (m, withCat = true) => (m ? `${country(m.iso) || m.gp || ''} ${m.season}${withCat && m.cat ? ` · ${m.cat}` : ''}`.trim() : null);
+export const moment = (m, withCat = true) => (m ? `${country(m.iso) || m.gp || ''} ${m.season}${withCat && m.cat ? ` · ${m.cat}` : ''}`.trim() : null);
 
-function Line({ label, children }) {
+export function Line({ label, children }) {
   if (children == null || children === '') return null;
   return (
     <div className="kv mid" style={{ minHeight: 48 }}>
@@ -291,7 +291,7 @@ function Line({ label, children }) {
 }
 
 // Tamaño del apellido para que la palabra más larga quepa en una línea junto a la foto.
-function lastSize(last) {
+export function lastSize(last) {
   const longest = Math.max(...String(last).split(/\s+/).map((w) => w.length), 1);
   return Math.max(24, Math.min(44, Math.floor(168 / (longest * 0.5))));
 }

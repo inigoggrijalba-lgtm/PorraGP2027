@@ -1,4 +1,5 @@
 // Más › Histórico: cualquier clasificación del Mundial. Temporada → categoría → gran premio → sesión.
+import { LegendsLink } from './Legends.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { catName, catRank, catSlug, gpLabel, gpTitle, oldDate, slugRank, sortCats } from '../history.js';
 import { chipName, conditionText, fullName, isRace, rowTimes } from '../results.js';
@@ -154,6 +155,7 @@ export default function History() {
       <TopBar title="Histórico MotoGP" back="mas" who={false} />
       <main className="main has-nav">
         <Offline />
+        <LegendsLink />
         <Step n="1" title="Temporada" hint={seasons.length ? `Desde ${seasons[seasons.length - 1].year}` : null}>
           {all.status === 'loading' ? (
             <p className="muted">Cargando las temporadas…</p>
